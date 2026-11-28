@@ -1,0 +1,308 @@
+<?xml version="1.0"?>
+<!-- Robot cell 01 structure as a reusable xacro macro (no world link; attach it via "parent"). -->
+<!-- Use it as in the matching .urdf.xacro file, or include it in your own robot. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- parent: the link the cell is attached to (not prefixed, owned by the caller)
+       origin: pose of the cell base in parent
+       prefix: prepended to every link, joint and material name (e.g. "cell1_") -->
+  <xacro:macro name="robot_cell_01" params="parent *origin prefix:=''">
+
+    <link name="${prefix}e_lab_structure_base"/>
+    <joint name="${prefix}e_lab_structure_base_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}e_lab_structure_base"/>
+    </joint>
+
+    <link name="${prefix}table">
+      <visual>
+        <geometry>
+          <box size="1.68 1.6 0.88"/>
+        </geometry>
+        <material name="${prefix}table_material">
+          <color rgba="0.466667 0.462745 0.482353 0.8"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="1.68 1.6 0.88"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}e_lab_structure_base_to_table" type="fixed">
+      <parent link="${prefix}e_lab_structure_base"/>
+      <child link="${prefix}table"/>
+      <origin xyz="0 0 0.44" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}pillar1">
+      <visual>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+        <material name="${prefix}pillar1_material">
+          <color rgba="0.466667 0.462745 0.482353 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}table_to_pillar1" type="fixed">
+      <parent link="${prefix}table"/>
+      <child link="${prefix}pillar1"/>
+      <origin xyz="0.8 0.76 1.175" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}door"/>
+    <joint name="${prefix}pillar1_to_door" type="revolute">
+      <parent link="${prefix}pillar1"/>
+      <child link="${prefix}door"/>
+      <origin xyz="0 -0.045 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="1.57" effort="10" velocity="1"/>
+    </joint>
+
+    <link name="${prefix}door_frame">
+      <visual>
+        <geometry>
+          <box size="0.02 0.71 1.44"/>
+        </geometry>
+        <material name="${prefix}door_frame_material">
+          <color rgba="0 0.5 0.5 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.02 0.71 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}door_to_door_frame" type="fixed">
+      <parent link="${prefix}door"/>
+      <child link="${prefix}door_frame"/>
+      <origin xyz="0 -0.355 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}side_door1"/>
+    <joint name="${prefix}pillar1_to_side_door1" type="revolute">
+      <parent link="${prefix}pillar1"/>
+      <child link="${prefix}side_door1"/>
+      <origin xyz="-0.045 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="0" upper="1.57" effort="10" velocity="1"/>
+    </joint>
+
+    <link name="${prefix}side_door_frame1">
+      <visual>
+        <geometry>
+          <box size="0.8 0.02 1.44"/>
+        </geometry>
+        <material name="${prefix}side_door_frame1_material">
+          <color rgba="0 0.501961 0.501961 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.8 0.02 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}side_door1_to_side_door_frame1" type="fixed">
+      <parent link="${prefix}side_door1"/>
+      <child link="${prefix}side_door_frame1"/>
+      <origin xyz="-0.35 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}pillar2">
+      <visual>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+        <material name="${prefix}pillar2_material">
+          <color rgba="0.466667 0.462745 0.482353 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}table_to_pillar2" type="fixed">
+      <parent link="${prefix}table"/>
+      <child link="${prefix}pillar2"/>
+      <origin xyz="0.8 -0.76 1.175" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}door2"/>
+    <joint name="${prefix}pillar2_to_door2" type="revolute">
+      <parent link="${prefix}pillar2"/>
+      <child link="${prefix}door2"/>
+      <origin xyz="0 0.045 0" rpy="0 0 0"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="0" upper="1.57" effort="10" velocity="1"/>
+    </joint>
+
+    <link name="${prefix}door_frame2">
+      <visual>
+        <geometry>
+          <box size="0.02 0.71 1.44"/>
+        </geometry>
+        <material name="${prefix}door_frame2_material">
+          <color rgba="0 0.5 0.5 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.02 0.71 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}door2_to_door_frame2" type="fixed">
+      <parent link="${prefix}door2"/>
+      <child link="${prefix}door_frame2"/>
+      <origin xyz="0 0.355 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}fixed_frame2">
+      <visual>
+        <geometry>
+          <box size="1.6 0.02 1.44"/>
+        </geometry>
+        <material name="${prefix}fixed_frame2_material">
+          <color rgba="0.466667 0.462745 0.482353 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="1.6 0.02 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}pillar2_to_fixed_frame2" type="fixed">
+      <parent link="${prefix}pillar2"/>
+      <child link="${prefix}fixed_frame2"/>
+      <origin xyz="-0.8 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}pillar3">
+      <visual>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+        <material name="${prefix}pillar3_material">
+          <color rgba="0.466667 0.462745 0.482353 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}table_to_pillar3" type="fixed">
+      <parent link="${prefix}table"/>
+      <child link="${prefix}pillar3"/>
+      <origin xyz="-0.8 -0.76 1.175" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}fixed_frame3">
+      <visual>
+        <geometry>
+          <box size="0.02 1.44 1.44"/>
+        </geometry>
+        <material name="${prefix}fixed_frame3_material">
+          <color rgba="0.466667 0.462745 0.482353 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.02 1.44 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}pillar3_to_fixed_frame3" type="fixed">
+      <parent link="${prefix}pillar3"/>
+      <child link="${prefix}fixed_frame3"/>
+      <origin xyz="0 0.765 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}pillar4">
+      <visual>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+        <material name="${prefix}pillar4_material">
+          <color rgba="0.466667 0.462745 0.482353 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.09 0.09 1.47"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}table_to_pillar4" type="fixed">
+      <parent link="${prefix}table"/>
+      <child link="${prefix}pillar4"/>
+      <origin xyz="-0.8 0.76 1.175" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}side_door4"/>
+    <joint name="${prefix}pillar4_to_side_door4" type="revolute">
+      <parent link="${prefix}pillar4"/>
+      <child link="${prefix}side_door4"/>
+      <origin xyz="0.045 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="1.57" effort="10" velocity="1"/>
+    </joint>
+
+    <link name="${prefix}side_door_frame4">
+      <visual>
+        <geometry>
+          <box size="0.8 0.02 1.44"/>
+        </geometry>
+        <material name="${prefix}side_door_frame4_material">
+          <color rgba="0 0.5 0.5 0.5"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.8 0.02 1.44"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}side_door4_to_side_door_frame4" type="fixed">
+      <parent link="${prefix}side_door4"/>
+      <child link="${prefix}side_door_frame4"/>
+      <origin xyz="0.35 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}top_frame">
+      <visual>
+        <geometry>
+          <box size="1.68 1.6 0.08"/>
+        </geometry>
+        <material name="${prefix}top_frame_material">
+          <color rgba="0.466667 0.462745 0.482353 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="1.68 1.6 0.08"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="${prefix}table_to_top_frame" type="fixed">
+      <parent link="${prefix}table"/>
+      <child link="${prefix}top_frame"/>
+      <origin xyz="0 0 1.94" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

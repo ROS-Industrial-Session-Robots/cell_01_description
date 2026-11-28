@@ -1,0 +1,275 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /RobotModel1
+        - /TF1
+      Splitter Ratio: 0.5
+    Tree Height: 349
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        door:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        door2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        door_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        door_frame2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        e_lab_structure_base:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        fixed_frame2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        fixed_frame3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pillar1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pillar2:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pillar3:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        pillar4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        side_door1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        side_door4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        side_door_frame1:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        side_door_frame4:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        table:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        top_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        world:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: RobotModel
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        door:
+          Value: true
+        door2:
+          Value: true
+        door_frame:
+          Value: true
+        door_frame2:
+          Value: true
+        e_lab_structure_base:
+          Value: true
+        fixed_frame2:
+          Value: true
+        fixed_frame3:
+          Value: true
+        pillar1:
+          Value: true
+        pillar2:
+          Value: true
+        pillar3:
+          Value: true
+        pillar4:
+          Value: true
+        side_door1:
+          Value: true
+        side_door4:
+          Value: true
+        side_door_frame1:
+          Value: true
+        side_door_frame4:
+          Value: true
+        table:
+          Value: true
+        top_frame:
+          Value: true
+        world:
+          Value: true
+      Marker Scale: 0.20000000298023224
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        world:
+          e_lab_structure_base:
+            table:
+              pillar1:
+                door:
+                  door_frame:
+                    {}
+                side_door1:
+                  side_door_frame1:
+                    {}
+              pillar2:
+                door2:
+                  door_frame2:
+                    {}
+                fixed_frame2:
+                  {}
+              pillar3:
+                fixed_frame3:
+                  {}
+              pillar4:
+                side_door4:
+                  side_door_frame4:
+                    {}
+              top_frame:
+                {}
+      Update Interval: 0
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 5.760363578796387
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.03437168896198273
+        Y: -0.32944291830062866
+        Z: 0.8097273111343384
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.3753984868526459
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 1.1953978538513184
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 900
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000100000000000001c900000326fc0200000002fb000000100044006900730070006c006100790073010000003f000001e3000000cc00fffffffb0000000a0056006900650077007301000002280000013d000000a900ffffff000003d10000032600000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1440
+  X: 66
+  Y: 40
