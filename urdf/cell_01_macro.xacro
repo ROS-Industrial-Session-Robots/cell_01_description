@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
-<!-- Robot cell 01 structure as a reusable xacro macro (no world link; attach it via "parent"). -->
+<!-- Cell 01 structure as a reusable xacro macro (no world link; attach it via "parent"). -->
 <!-- Use it as in the matching .urdf.xacro file, or include it in your own robot. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- parent: the link the cell is attached to (not prefixed, owned by the caller)
        origin: pose of the cell base in parent
        prefix: prepended to every link, joint and material name (e.g. "cell1_") -->
-  <xacro:macro name="robot_cell_01" params="parent *origin prefix:=''">
+  <xacro:macro name="cell_01" params="parent *origin prefix:=''">
 
     <link name="${prefix}e_lab_structure_base"/>
     <joint name="${prefix}e_lab_structure_base_joint" type="fixed">

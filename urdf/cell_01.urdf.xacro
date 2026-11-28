@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Standalone wrapper for viewing/testing cell 01.
+     Downstream packages should NOT include this file: include
+     cell_01_macro.xacro and call <xacro:cell_01 parent="..."> instead,
+     so that the world link is defined only once, in the top-level description.
+     Expand with: xacro <this file> > cell.urdf -->
+<robot name="cell_01" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="prefix" default=""/>
+
+  <xacro:include filename="cell_01_macro.xacro"/>
+
+  <link name="world"/>
+
+  <xacro:cell_01 parent="world" prefix="$(arg prefix)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:cell_01>
+
+</robot>
