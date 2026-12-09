@@ -1,6 +1,8 @@
 # cell_01_description
 
-![Cell 01](doc/cell_01_image.png)
+<p align="center">
+  <img src="doc/cell_01_image.png" alt="Cell 01" width="60%">
+</p>
 
 <p align="center">
   <a href="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/test.yml">
