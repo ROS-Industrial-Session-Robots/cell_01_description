@@ -1,8 +1,23 @@
 # cell_01_description
 
-URDF/xacro description of cell 01: table, pillars, doors and frames.
-
 ![Cell 01](doc/cell_01_image.png)
+
+<p align="center">
+  <a href="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/test.yml">
+    <img src="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/test.yml/badge.svg" alt="URDF integrity">
+  </a>
+  <a href="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-humble.yml">
+    <img src="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-humble.yml/badge.svg" alt="ROS 2 Humble">
+  </a>
+  <a href="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-jazzy.yml">
+    <img src="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-jazzy.yml/badge.svg" alt="ROS 2 Jazzy">
+  </a>
+  <a href="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-lyrical.yml">
+    <img src="https://github.com/ROS-Industrial-Session-Robots/cell_01_description/actions/workflows/ros-lyrical.yml/badge.svg" alt="ROS 2 Lyrical">
+  </a>
+</p>
+
+
 
 ## Contents
 
@@ -35,3 +50,17 @@ Include only the macro file; define `world` once in your top-level URDF.
 - `parent`: link the cell is attached to (not prefixed).
 - `origin`: pose of the cell base in `parent`.
 - `prefix`: prepended to all link, joint and material names (default empty).
+
+## Tests
+
+```bash
+sudo apt install liburdfdom-tools   # provides check_urdf
+pip install -r tests/requirements.txt
+pytest tests
+```
+
+Installed-package smoke check (sourced workspace after `colcon build`):
+
+```bash
+./scripts/check_ros_package.sh
+```
